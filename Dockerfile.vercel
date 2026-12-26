@@ -1,0 +1,35 @@
+# Vercel Container Image for Streamlit (AI Startup Research & Validation Agent)
+# Fixes [PYTHON_ENTRYPOINT_NOT_FOUND] by running Streamlit's HTTP/WebSocket server
+# as a containerized Vercel Function on Fluid Compute.
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    STREAMLIT_SERVER_HEADLESS=true \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    PORT=80
+
+WORKDIR /app
+
+# Install DejaVu Unicode fonts so PDF exports render ₹, €, smart quotes, and em-dashes on Linux.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies first for better Docker layer caching.
+COPY requirements.txt .
+RUN pip install --upgrade pip \
+    && pip install -r requirements.txt
+
+# Copy application source code.
+COPY . .
+
+# Ensure Linux line endings and executable permission on the startup script.
+RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh \
+    && mkdir -p /app/data /app/.streamlit
+
+EXPOSE 80
+
+CMD ["/app/entrypoint.sh"]

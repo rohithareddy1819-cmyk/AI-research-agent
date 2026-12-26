@@ -1,0 +1,16 @@
+# Exclude local secrets, virtualenvs, databases, and Git history from the Docker image
+.git/
+.gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+data/
+exports/
+.pytest_cache/
+check_*.py

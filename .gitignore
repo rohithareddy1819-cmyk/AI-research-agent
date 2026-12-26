@@ -1,0 +1,29 @@
+# Secrets and environment variables (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+.streamlit/secrets.toml
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite database and generated report exports
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+exports/
+
+# Testing / IDE files
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
